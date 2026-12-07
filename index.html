@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#a9d8e6" />
+    <meta name="description" content="A colorful, original 3D kart racing game on the sunlit roads of Driftwood Bay." />
+    <title>Apex Island Rally</title>
+  </head>
+  <body>
+    <main id="game">
+      <div id="game-canvas" aria-label="3D kart racing game"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Apex Island Rally home">
+          <span class="brand-mark">A</span>
+          <span>APEX <b>ISLAND RALLY</b></span>
+        </a>
+        <div class="track-label"><span class="live-dot"></span> DRIFTWOOD BAY <i>•</i> COASTAL CIRCUIT</div>
+      </header>
+
+      <section class="race-hud" aria-label="Race information">
+        <div class="lap-card glass-card">
+          <span class="eyebrow">LAP</span>
+          <div class="lap-number"><span id="lap-number">1</span><small> / 3</small></div>
+          <div class="lap-progress"><span id="lap-progress"></span></div>
+        </div>
+        <div class="position-card glass-card">
+          <span class="eyebrow">POSITION</span>
+          <div class="position-number"><span id="position-number">4</span><small>TH</small></div>
+          <span id="race-status" class="race-status">GRID UP</span>
+        </div>
+        <div class="speed-card glass-card">
+          <div class="speed-gauge">
+            <svg viewBox="0 0 100 58" aria-hidden="true">
+              <path class="gauge-track" d="M 10 50 A 40 40 0 0 1 90 50" pathLength="100"/>
+              <path id="speed-arc" class="gauge-value" d="M 10 50 A 40 40 0 0 1 90 50" pathLength="100"/>
+            </svg>
+            <div class="speed-readout"><strong id="speed-number">000</strong><span>KM/H</span></div>
+          </div>
+          <div class="boost-meter"><span id="boost-meter"></span></div>
+          <span class="boost-label">DRIFT CHARGE <b id="boost-label">READY</b></span>
+        </div>
+      </section>
+
+      <div id="countdown" class="countdown" aria-live="assertive"></div>
+
+      <section id="start-screen" class="start-screen">
+        <div class="intro-card glass-card">
+          <span class="eyebrow intro-eyebrow">YOUR ISLAND. YOUR RACE.</span>
+          <h1>Find your<br/><em>racing line.</em></h1>
+          <p>Sea air, sunlit asphalt, and four racers chasing the perfect corner. The coast is yours.</p>
+          <button id="start-button" class="start-button">START YOUR ENGINE <span>→</span></button>
+          <div class="intro-meta"><span>3 LAPS</span><i></i><span>4 RACERS</span><i></i><span>ONE WILD COAST</span></div>
+        </div>
+        <div class="track-stamp"><span>EST.</span><b>DRIFTWOOD<br/>BAY</b><span>35° 41' N · 139° 42' E</span></div>
+      </section>
+
+      <div id="finish-screen" class="finish-screen" hidden>
+        <div class="finish-card glass-card">
+          <span class="eyebrow">DRIFTWOOD BAY · FINISH</span>
+          <h2 id="finish-title">RACE COMPLETE</h2>
+          <p id="finish-message">The coast was calling.</p>
+          <button id="restart-button" class="start-button">RACE AGAIN <span>↻</span></button>
+        </div>
+      </div>
+
+      <footer class="bottom-bar">
+        <div class="controls-hint">
+          <span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span>
+          <span class="hint-copy">DRIVE &amp; STEER</span>
+          <span class="keycap space-key">SPACE</span><span class="hint-copy">DRIFT</span>
+        </div>
+        <div class="camera-label"><span class="camera-dot"></span> CHASE CAM <span class="camera-divider">/</span> <span id="weather-label">CLEAR SKIES</span></div>
+      </footer>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <div class="touch-steer">
+          <button data-control="left" aria-label="Steer left">←</button>
+          <button data-control="right" aria-label="Steer right">→</button>
+        </div>
+        <div class="touch-drive">
+          <button data-control="drift" class="drift-touch" aria-label="Drift">DRIFT</button>
+          <button data-control="brake" aria-label="Brake">BRAKE</button>
+          <button data-control="accelerate" class="accelerate-touch" aria-label="Accelerate">GO</button>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
